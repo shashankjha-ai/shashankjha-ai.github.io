@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shashank Jha | AI Automation Engineer & Systems Architect</title>
+    <meta name="description" content="Official Portfolio of Shashank Jha. AI Automation Engineer specializing in sub-2s lead capture, deterministic LLM qualification, and fault-tolerant CRM webhook injection.">
+    <meta name="keywords" content="AI Automation Engineer, Systems Architect, Python, FastAPI, n8n, OpenAI, Webhooks, Realates, Shashank Jha">
+    <style>
+        :root {
+            --bg-base: #080c14;
+            --bg-card: #101726;
+            --bg-card-hover: #172136;
+            --text-main: #f0f4f8;
+            --text-muted: #94a3b8;
+            --accent-cyan: #00d8ff;
+            --accent-violet: #8a2be2;
+            --accent-green: #00ff88;
+            --border-color: rgba(0, 216, 255, 0.15);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-base);
+            color: var(--text-main);
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 5%;
+            background: rgba(8, 12, 20, 0.85);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            background: linear-gradient(90deg, var(--accent-cyan), var(--accent-violet));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -0.5px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-main);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-cyan);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 8rem 5% 6rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+            position: relative;
+        }
+
+        .badge-pill {
+            display: inline-block;
+            padding: 0.4rem 1.2rem;
+            background: rgba(0, 216, 255, 0.1);
+            border: 1px solid var(--accent-cyan);
+            border-radius: 50px;
+            color: var(--accent-cyan);
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        h1 {
+            font-size: clamp(2.5rem, 6vw, 4.2rem);
+            font-weight: 900;
+            line-height: 1.15;
+            margin-bottom: 1.5rem;
+        }
+
+        h1 span {
+            background: linear-gradient(135deg, var(--accent-cyan) 0%, #a855f7 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: clamp(1.1rem, 2vw, 1.35rem);
+            color: var(--text-muted);
+            max-width: 750px;
+            margin: 0 auto 2.5rem;
+        }
+
+        .cta-group {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 0.85rem 2rem;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 1rem;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background: var(--accent-cyan);
+            color: #000;
+            border: 1px solid var(--accent-cyan);
+            box-shadow: 0 0 20px rgba(0, 216, 255, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 30px rgba(0, 216, 255, 0.6);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--text-main);
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--accent-violet);
+            background: rgba(138, 43, 226, 0.1);
+        }
+
+        /* Languages Banner */
+        .lang-banner {
+            background: rgba(16, 23, 38, 0.6);
+            border-top: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
+            padding: 1.5rem 5%;
+            text-align: center;
+        }
+
+        .lang-banner p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
+
+        .lang-tags {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+            font-weight: 600;
+            color: var(--accent-green);
+        }
+
+        /* Section Titles */
+        .section-header {
+            text-align: center;
+            margin: 6rem auto 3rem;
+            max-width: 800px;
+            padding: 0 5%;
+        }
+
+        .section-header h2 {
+            font-size: clamp(2rem, 4vw, 2.8rem);
+            margin-bottom: 0.8rem;
+        }
+
+        .section-header p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+        }
+
+        /* Portfolio Grid */
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 5%;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 2rem;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent-cyan), var(--accent-violet));
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            background: var(--bg-card-hover);
+            border-color: var(--accent-cyan);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .card:hover::before {
+            opacity: 1;
+        }
+
+        .card-num {
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--accent-cyan);
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+        }
+
+        .card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            color: #fff;
+        }
+
+        .card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .tech-tags {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            margin-bottom: 1.5rem;
+        }
+
+        .tag {
+            background: rgba(255,255,255,0.05);
+            color: var(--accent-cyan);
+            padding: 0.25rem 0.7rem;
+            border-radius: 4px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            font-family: monospace;
+        }
+
+        .card-footer {
+            border-top: 1px solid rgba(255,255,255,0.08);
+            padding-top: 1.2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .btn-modal {
+            background: rgba(0, 216, 255, 0.1);
+            color: var(--accent-cyan);
+            border: 1px solid rgba(0, 216, 255, 0.3);
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-modal:hover {
+            background: var(--accent-cyan);
+            color: #000;
+        }
+
+        /* Modal Popup */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(8px);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            padding: 5%;
+        }
+
+        .modal-content {
+            background: var(--bg-card);
+            border: 1px solid var(--accent-cyan);
+            border-radius: 12px;
+            max-width: 700px;
+            width: 100%;
+            max-height: 85vh;
+            overflow-y: auto;
+            padding: 2.5rem;
+            position: relative;
+            box-shadow: 0 0 50px rgba(0, 216, 255, 0.2);
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            font-size: 1.8rem;
+            cursor: pointer;
+        }
+
+        .close-btn:hover {
+            color: #fff;
+        }
+
+        .modal-content h3 {
+            font-size: 1.8rem;
+            color: var(--accent-cyan);
+            margin-bottom: 0.5rem;
+        }
+
+        .modal-content .modal-sub {
+            color: var(--accent-green);
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+        }
+
+        .modal-block {
+            background: #080c14;
+            padding: 1rem;
+            border-radius: 8px;
+            border-left: 3px solid var(--accent-violet);
+            margin: 1rem 0;
+            font-family: monospace;
+            font-size: 0.9rem;
+            color: #e2e8f0;
+            white-space: pre-wrap;
+        }
+
+        /* Contact Section */
+        .contact-box {
+            max-width: 800px;
+            margin: 4rem auto 8rem;
+            background: linear-gradient(145deg, var(--bg-card), #0d121f);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 3rem;
+            text-align: center;
+            padding: 3rem 5%;
+        }
+
+        .contact-details {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+        }
+
+        .contact-item {
+            color: var(--text-muted);
+            font-size: 1rem;
+        }
+
+        .contact-item strong {
+            color: var(--accent-cyan);
+            display: block;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .hero { padding-top: 5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <navbar>
+        <div class="logo">SHASHANK.AI</div>
+        <ul class="nav-links">
+            <li><a href="#about">About</a></li>
+            <li><a href="#portfolio">Case Studies</a></li>
+            <li><a href="#skills">Stack</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <a href="#contact" class="btn btn-outline" style="padding: 0.5rem 1.2rem; font-size: 0.85rem;">Hire Me</a>
+    </navbar>
+
+    <section class="hero">
+        <div class="badge-pill">⚡ Available for AI Agency Roles & Partnerships</div>
+        <h1>Architecting AI Systems That<br><span>Capture, Qualify & Book Leads</span></h1>
+        <p>I am Shashank Jha. An AI Automation Engineer specializing in sub-2s FastAPI microservices, deterministic Pydantic qualification engines, and fault-tolerant CRM webhook injection.</p>
+        <div class="cta-group">
+            <a href="#portfolio" class="btn btn-primary">Explore Flagship Projects</a>
+            <a href="../Resume_Shashank_Jha.md" class="btn btn-outline">📄 Download ATS Resume</a>
+        </div>
+    </section>
+
+    <div class="lang-banner">
+        <p>🌍 Polyglot Engineer — Fluent & Conversant in 7 Languages</p>
+        <div class="lang-tags">
+            <span>English</span> • <span>Nepali</span> • <span>Maithili</span> • <span>Sanskrit</span> • <span>Spanish</span> • <span>French</span> • <span>Chinese</span>
+        </div>
+    </div>
+
+    <div class="section-header" id="portfolio">
+        <h2>Production Case Studies</h2>
+        <p>Engineered to solve the "6 Revenue Leaks" identified by modern enterprise AI consultancies like Realates AI Systems.</p>
+    </div>
+
+    <div class="grid-container">
+        <!-- Card 1 -->
+        <div class="card">
+            <div>
+                <div class="card-num">Pillar #1 • Instant Engagement</div>
+                <h3>instant-ai-lead-capture</h3>
+                <p>Asynchronous FastAPI microservice delivering sub-2-second conversational AI lead replies with strict SLA timeout protection.</p>
+                <div class="tech-tags">
+                    <span class="tag">FastAPI</span>
+                    <span class="tag">AsyncOpenAI</span>
+                    <span class="tag">Pydantic</span>
+                </div>
+            </div>
+            <div class="card-footer">
+                <span style="color: var(--accent-green); font-size: 0.85rem; font-weight:600;">⚡ <2.0s SLA</span>
+                <button class="btn-modal" onclick="openModal('p1')">Inspect Architecture</button>
+            </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="card">
+            <div>
+                <div class="card-num">Pillar #2 • Autonomous Screening</div>
+                <h3>autonomous-lead-qualifier</h3>
+                <p>Deterministic Pydantic qualification engine scoring executive authority, budget retainers ($1,500+/mo), and timeline urgency.</p>
+                <div class="tech-tags">
+                    <span class="tag">Python</span>
+                    <span class="tag">Pydantic v2</span>
+                    <span class="tag">JSON Schema</span>
+                </div>
+            </div>
+            <div class="card-footer">
+                <span style="color: var(--accent-green); font-size: 0.85rem; font-weight:600;">🛡️ 100% Filtered</span>
+                <button class="btn-modal" onclick="openModal('p2')">Inspect Architecture</button>
+            </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="card">
+            <div>
+                <div class="card-num">Pillar #3 • Fault Tolerance</div>
+                <h3>auto-crm-webhook-injector</h3>
+                <p>Resilient CRM ingestion microservice with Tenacity exponential backoff retries and HMAC SHA256 security signatures.</p>
+                <div class="tech-tags">
+                    <span class="tag">Tenacity</span>
+                    <span class="tag">HMAC SHA256</span>
+                    <span class="tag">GoHighLevel</span>
+                </div>
+            </div>
+            <div class="card-footer">
+                <span style="color: var(--accent-green); font-size: 0.85rem; font-weight:600;">🔄 Zero Loss SLA</span>
+                <button class="btn-modal" onclick="openModal('p3')">Inspect Architecture</button>
+            </div>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="card">
+            <div>
+                <div class="card-num">Pillar #4 • Global Scheduling</div>
+                <h3>ai-booking-orchestrator</h3>
+                <p>Timezone normalization engine dynamically converting agency hours (Cairo UTC+3) into client browser coordinates (Nepal/Dubai/UK).</p>
+                <div class="tech-tags">
+                    <span class="tag">PyTZ</span>
+                    <span class="tag">UTC ISO</span>
+                    <span class="tag">Atomic Locking</span>
+                </div>
+            </div>
+            <div class="card-footer">
+                <span style="color: var(--accent-green); font-size: 0.85rem; font-weight:600;">📅 Frictionless</span>
+                <button class="btn-modal" onclick="openModal('p4')">Inspect Architecture</button>
+            </div>
+        </div>
+
+        <!-- Card 5 -->
+        <div class="card">
+            <div>
+                <div class="card-num">Pillar #5 • Mobile Win-Backs</div>
+                <h3>whatsapp-multichannel-nurture</h3>
+                <p>Meta WhatsApp Cloud API interactive 3-button template generator backed by automated Resend email fallbacks.</p>
+                <div class="tech-tags">
+                    <span class="tag">Meta Graph API</span>
+                    <span class="tag">WhatsApp</span>
+                    <span class="tag">Resend</span>
+                </div>
+            </div>
+            <div class="card-footer">
+                <span style="color: var(--accent-green); font-size: 0.85rem; font-weight:600;">💬 >92% Open Rate</span>
+                <button class="btn-modal" onclick="openModal('p5')">Inspect Architecture</button>
+            </div>
+        </div>
+
+        <!-- Card 6 -->
+        <div class="card">
+            <div>
+                <div class="card-num">Pillar #6 • Revenue Protection</div>
+                <h3>client-retention-winback-engine</h3>
+                <p>Daily background telemetry auditing engine flagging silent retainer churn risks (14d inactive) for immediate founder escalation.</p>
+                <div class="tech-tags">
+                    <span class="tag">Cron Worker</span>
+                    <span class="tag">Telemetry</span>
+                    <span class="tag">Slack Triggers</span>
+                </div>
+            </div>
+            <div class="card-footer">
+                <span style="color: var(--accent-green); font-size: 0.85rem; font-weight:600;">📡 MRR Armor</span>
+                <button class="btn-modal" onclick="openModal('p6')">Inspect Architecture</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contact Section -->
+    <div class="contact-box" id="contact">
+        <h2>Initiate Operation: Get Hired</h2>
+        <p style="color: var(--text-muted); margin-top: 0.5rem;">Let's discuss how my systems architecture can immediately plug your acquisition leaks.</p>
+        <div class="contact-details">
+            <div class="contact-item"><strong>Location</strong>Lalitpur, Nepal (Global Remote)</div>
+            <div class="contact-item"><strong>Email</strong>i.am.shashankjha@gmail.com</div>
+            <div class="contact-item"><strong>WhatsApp / Phone</strong>+977-9841530733</div>
+        </div>
+        <a href="mailto:i.am.shashankjha@gmail.com?subject=Interview%20Invitation%20-%20AI%20Automation%20Engineer" class="btn btn-primary" style="margin-top: 1rem;">📨 Send Interview Invitation</a>
+    </div>
+
+    <footer>
+        <p>© 2026 Shashank Jha. Built for Operation: Get Hired (AI Automation Operating Specification v1.0).</p>
+    </footer>
+
+    <!-- Modal Overlay -->
+    <div class="modal-overlay" id="modal">
+        <div class="modal-content">
+            <button class="close-btn" onclick="closeModal()">×</button>
+            <h3 id="m-title">Project Title</h3>
+            <div class="modal-sub" id="m-sub">Realates Alignment</div>
+            <p id="m-desc" style="color: #cbd5e1; margin-bottom: 1.5rem;"></p>
+            <h4 style="color: var(--accent-cyan); margin-bottom: 0.5rem;">Architecture Flow Summary</h4>
+            <div class="modal-block" id="m-arch"></div>
+            <h4 style="color: var(--accent-violet); margin: 1.5rem 0 0.5rem;">Live Interview Q&A Summary</h4>
+            <p id="m-qa" style="color: var(--text-muted); font-size: 0.95rem;"></p>
+        </div>
+    </div>
+
+    <script>
+        const projectData = {
+            p1: {
+                title: "instant-ai-lead-capture",
+                sub: "Realates Pillar #1 • Conversational AI & Instant Capture",
+                desc: "Solves the 78% lead death window. When ad traffic hits webchat or WhatsApp, human sales reps take hours to reply. This asynchronous FastAPI microservice responds in <302 milliseconds.",
+                arch: "Inbound Lead -> POST /api/v1/webhook/capture -> Pydantic Schema Validation -> AsyncOpenAI Stream -> Log Latency Metric (<2.0s SLA) -> Dispatch Failsafe Concierge Greeting if API Times Out.",
+                qa: "Q: Why FastAPI over Flask?\nA: Built natively on ASGI and Python asyncio. Non-blocking asynchronous requests allow us to handle concurrent LLM streams without blocking server worker threads."
+            },
+            p2: {
+                title: "autonomous-lead-qualifier",
+                sub: "Realates Pillar #2 • Automated Lead Qualification",
+                desc: "Protects founder discovery call hours. Evaluates chat transcripts deterministically for Executive Authority, Timeline Urgency, and Retainer Budget ($1,500+/mo minimum).",
+                arch: "Raw Chat Transcript -> AutonomousLeadQualifier -> Authority Keyword Scan (+25 pts) -> Urgency Detection -> Retainer Check -> Calculate Score 0-100 -> If Score >= 60 Trigger CRM Calendar Booking.",
+                qa: "Q: Why use deterministic rules instead of letting GPT-4 decide everything?\nA: Pure LLM qualification suffers from prompt drift and hallucination. Pydantic validators guarantee strict commercial compliance."
+            },
+            p3: {
+                title: "auto-crm-webhook-injector",
+                sub: "Realates Pillar #3 • Auto-CRM Webhook Injection",
+                desc: "Solves CRM API outages. If GoHighLevel throws a 503 error during an ad blitz, amateur scripts crash. This microservice wraps POST requests in Tenacity exponential backoff decorators.",
+                arch: "Qualified Lead Object -> Schema Transformation (Split Names/Tags) -> HMAC SHA256 Signature Signer -> POST /v1/contacts -> If HTTP 503/429 -> Tenacity Backoff Retry (Wait 2s, 4s, 8s, 16s).",
+                qa: "Q: Why exponential backoff over tight retry loops?\nA: Tight loops overwhelm recovering servers and trigger API rate limits (HTTP 429). Exponential backoff gives downstream systems time to breathe."
+            },
+            p4: {
+                title: "ai-booking-orchestrator",
+                sub: "Realates Pillar #4 • Autonomous Calendar Booking",
+                desc: "Solves international timezone friction. Normalizes Cairo agency working hours (UTC+3) into immutable UTC ISO strings and projects them dynamically into client native browser timezones.",
+                arch: "Client Slot Request -> Project Cairo Working Hours -> Normalization into UTC Coordinates -> Check Registry -> Project UTC to Native Client Timezone (e.g. Nepal UTC+5:45) -> Atomic Slot Locking.",
+                qa: "Q: Why store timestamps in UTC instead of local time?\nA: Local timezones cause catastrophic edge cases during Daylight Saving Time. UTC provides an immutable universal coordinate system."
+            },
+            p5: {
+                title: "whatsapp-multichannel-nurture",
+                sub: "Realates Pillar #5 • Multi-Channel Lead Nurturing",
+                desc: "Solves dismal 15% email open rates. Constructs compliant Meta WhatsApp Cloud API interactive 3-button UI templates (Yes Book Audit, Ask Question) directly to warm prospect mobile phones.",
+                arch: "Cart Abandonment Webhook -> Construct Meta Graph API Interactive JSON -> POST /v19.0/phone_id/messages -> If Clicks Book Audit Trigger Cal Bot -> If No Reply in 24h Trigger Resend Backup Email.",
+                qa: "Q: How do you handle Meta's strict 24-hour window?\nA: Outside 24h from the user's last message, free text is blocked. We strictly utilize pre-approved Meta Marketing/Utility Template IDs."
+            },
+            p6: {
+                title: "client-retention-winback-engine",
+                sub: "Realates Pillar #6 • Client Retention & Win-Backs",
+                desc: "Prevents silent monthly recurring revenue (MRR) churn. Daily background cron scanning active client account telemetry. Flags accounts inactive for 14d (AT_RISK) and 30d (CHURNED).",
+                arch: "Daily Cron Job -> Scan Retainer DB -> Calculate Delta Days (Now - Last Active) -> If Delta >= 14d Fire Automated Checkin -> If Delta >= 30d Trigger High Priority Founder Slack Escalation.",
+                qa: "Q: How to scale this for 10,000 sub-accounts?\nA: Running sequential loops in a single cron job causes memory spikes. I would decouple using Celery workers pulling batches asynchronously from Redis."
+            }
+        };
+
+        function openModal(id) {
+            const data = projectData[id];
+            document.getElementById('m-title').innerText = data.title;
+            document.getElementById('m-sub').innerText = data.sub;
+            document.getElementById('m-desc').innerText = data.desc;
+            document.getElementById('m-arch').innerText = data.arch;
+            document.getElementById('m-qa').innerText = data.qa;
+            document.getElementById('m-desc').style.whiteSpace = "pre-line";
+            document.getElementById('m-qa').style.whiteSpace = "pre-line";
+            document.getElementById('modal').style.display = 'flex';
+        }
+
+        function closeModal() {
+            document.getElementById('modal').style.display = 'none';
+        }
+
+        window.onclick = function(event) {
+            if (event.target == document.getElementById('modal')) {
+                closeModal();
+            }
+        }
+    </script>
+</body>
+</html>
